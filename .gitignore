@@ -9,3 +9,8 @@ coverage/
 
 dist-live/
 *.sqlite*
+.vercel/
+.aistudio/
+roster.json
+*.pem
+*.key
