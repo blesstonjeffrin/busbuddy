@@ -1,0 +1,6 @@
+{
+  "name": "BusBuddy",
+  "description": "Smart School Bus Tracking & Transport Management Platform",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
