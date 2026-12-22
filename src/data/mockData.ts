@@ -1,20 +1,898 @@
-import { Student, Driver, Bus, Stop, Notification, SchoolDistrict, PickupRequest, AuditLog, DriverAccount, AuthorizedDevice, DailyBusAssignment, DriverTripRecord, Trip, Route } from '../types';
+import {
+  Student,
+  Driver,
+  Bus,
+  Stop,
+  Notification,
+  SchoolDistrict,
+  PickupRequest,
+  AuditLog,
+  DriverAccount,
+  DailyBusAssignment,
+  DriverTripRecord,
+  Trip,
+  Route,
+  Advertisement
+} from '../types';
 
-// Retired prototype. Never seed an installation or substitute a location for missing GPS.
-export const SCHOOL_LOCATION = { lat: NaN, lng: NaN, name: '' };
-export const PARENT_HOME_LOCATION = { lat: NaN, lng: NaN, name: '' };
-export const INITIAL_DRIVER: Driver = {id:'', name:'', phone:'', rating:0, tripsCompleted:0, licenseNumber:'', experienceYears:0, photoUrl:'', status:'offline', assignedBusNumber:''};
-export const ROUTE_WAYPOINTS: [number, number][] = [];
-export const INITIAL_ROUTES: Route[] = [];
-export const INITIAL_STOPS: Stop[] = [];
-export const INITIAL_DRIVER_ACCOUNTS: DriverAccount[] = [];
-export const INITIAL_DAILY_ASSIGNMENTS: DailyBusAssignment[] = [];
-export const INITIAL_TRIPS: Trip[] = [];
-export const INITIAL_TRIP_RECORDS: DriverTripRecord[] = [];
-export const INITIAL_STUDENTS: Student[] = [];
-export const INITIAL_BUSES: Bus[] = [];
-export const INITIAL_NOTIFICATIONS: Notification[] = [];
-export const INITIAL_SCHOOLS: SchoolDistrict[] = [];
-export const INITIAL_PICKUP_REQUESTS: PickupRequest[] = [];
-export const INITIAL_AUDIT_LOGS: AuditLog[] = [];
-export const INITIAL_ADVERTISEMENTS: any[] = [];
+export const SCHOOL_LOCATION = {
+  lat: 12.9279,
+  lng: 77.6271,
+  name: 'ABC International School (Koramangala)'
+};
+
+export const PARENT_HOME_LOCATION = {
+  lat: 12.9121,
+  lng: 77.6445,
+  name: 'HSR Layout Sector 2'
+};
+
+export const ROUTE_WAYPOINTS: [number, number][] = [
+  [12.9081, 77.6476],
+  [12.9102, 77.6458],
+  [12.9121, 77.6445],
+  [12.9148, 77.6412],
+  [12.9179, 77.6381],
+  [12.9214, 77.6345],
+  [12.9248, 77.6309],
+  [12.9279, 77.6271]
+];
+
+export const INITIAL_STOPS: Stop[] = [
+  {
+    id: 'stop-1',
+    name: 'HSR Sector 1 BDA Complex',
+    lat: 12.9081,
+    lng: 77.6476,
+    scheduledTime: '07:15 AM',
+    actualTime: '07:15 AM',
+    status: 'completed',
+    studentCount: 7,
+    address: '27th Main Rd, HSR Layout Sector 1, Bengaluru'
+  },
+  {
+    id: 'stop-2',
+    name: 'HSR Sector 2 Agara Circle',
+    lat: 12.9121,
+    lng: 77.6445,
+    scheduledTime: '07:22 AM',
+    actualTime: '07:23 AM',
+    status: 'completed',
+    studentCount: 9,
+    address: '19th Main Rd, HSR Layout Sector 2, Bengaluru'
+  },
+  {
+    id: 'stop-3',
+    name: 'Jakkasandra Cross',
+    lat: 12.9179,
+    lng: 77.6381,
+    scheduledTime: '07:30 AM',
+    actualTime: '07:31 AM',
+    status: 'current',
+    studentCount: 8,
+    address: '1st Block Koramangala, Bengaluru'
+  },
+  {
+    id: 'stop-4',
+    name: 'Koramangala 4th Block Park',
+    lat: 12.9214,
+    lng: 77.6345,
+    scheduledTime: '07:38 AM',
+    status: 'upcoming',
+    studentCount: 6,
+    address: '80 Feet Rd, Koramangala 4th Block, Bengaluru'
+  },
+  {
+    id: 'stop-5',
+    name: 'Sony World Signal',
+    lat: 12.9248,
+    lng: 77.6309,
+    scheduledTime: '07:45 AM',
+    status: 'upcoming',
+    studentCount: 4,
+    address: '100 Feet Rd, Koramangala, Bengaluru'
+  },
+  {
+    id: 'stop-6',
+    name: 'ABC International School Gate',
+    lat: 12.9279,
+    lng: 77.6271,
+    scheduledTime: '07:55 AM',
+    status: 'upcoming',
+    studentCount: 0,
+    address: 'Koramangala 6th Block Campus, Bengaluru'
+  }
+];
+
+export const INITIAL_ROUTES: Route[] = [
+  {
+    id: 'route-01',
+    code: 'RT-BLR-01',
+    name: 'HSR Layout → Koramangala Campus',
+    schoolName: 'ABC International School',
+    waypoints: ROUTE_WAYPOINTS,
+    totalDistanceKm: 6.4,
+    estimatedMinutes: 35,
+    status: 'active',
+    description: 'Morning & afternoon circuit covering HSR Sectors 1–2 and Koramangala',
+    createdAt: '2026-08-01',
+    stops: INITIAL_STOPS
+  },
+  {
+    id: 'route-02',
+    code: 'RT-BLR-02',
+    name: 'Bellandur → Sarjapur Campus',
+    schoolName: 'ABC International School',
+    waypoints: [
+      [12.9255, 77.6762],
+      [12.9234, 77.6641],
+      [12.9211, 77.6518],
+      [12.9245, 77.6392],
+      [12.9279, 77.6271]
+    ],
+    totalDistanceKm: 8.2,
+    estimatedMinutes: 42,
+    status: 'active',
+    description: 'Outer Ring Road Bellandur to Koramangala express circuit',
+    createdAt: '2026-08-01'
+  },
+  {
+    id: 'route-03',
+    code: 'RT-BLR-03',
+    name: 'JP Nagar → Kanakapura Campus',
+    schoolName: 'Delhi Public School South',
+    waypoints: [
+      [12.9063, 77.5857],
+      [12.8992, 77.5794],
+      [12.8915, 77.5732],
+      [12.8842, 77.5671]
+    ],
+    totalDistanceKm: 7.5,
+    estimatedMinutes: 38,
+    status: 'active',
+    description: 'JP Nagar Phases 5–7 feeder circuit for DPS South',
+    createdAt: '2026-08-05'
+  }
+];
+
+export const INITIAL_SCHOOLS: SchoolDistrict[] = [
+  {
+    id: 'sch-1',
+    name: 'ABC International School',
+    code: 'ABC-BLR',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    busesCount: 18,
+    studentsCount: 640,
+    plan: 'Enterprise',
+    status: 'active',
+    mrrAmount: 42000,
+    adminContact: 'Dr. Ananya Subramanian',
+    contactEmail: 'transport@abcinternational.edu.in',
+    joinedDate: '2026-01-15',
+    dailyDriverPin: '1234',
+    dailyDriverPinUpdatedAt: 'Today, 06:45 AM'
+  },
+  {
+    id: 'sch-2',
+    name: 'Delhi Public School South',
+    code: 'DPS-BLR',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    busesCount: 24,
+    studentsCount: 890,
+    plan: 'Pro',
+    status: 'active',
+    mrrAmount: 36000,
+    adminContact: 'Rajeshwari Menon',
+    contactEmail: 'fleet@dpssouth.edu.in',
+    joinedDate: '2026-02-10',
+    dailyDriverPin: '5678',
+    dailyDriverPinUpdatedAt: 'Today, 06:30 AM'
+  },
+  {
+    id: 'sch-3',
+    name: 'National Public School',
+    code: 'NPS-CHN',
+    city: 'Chennai',
+    state: 'Tamil Nadu',
+    busesCount: 14,
+    studentsCount: 510,
+    plan: 'Pro',
+    status: 'active',
+    mrrAmount: 28000,
+    adminContact: 'Karthik Narayanan',
+    contactEmail: 'admin@npschennai.edu.in',
+    joinedDate: '2026-03-22',
+    dailyDriverPin: '1234',
+    dailyDriverPinUpdatedAt: 'Today, 07:00 AM'
+  }
+];
+
+export const INITIAL_DRIVER: Driver = {
+  id: 'drv-1',
+  name: 'Ramesh Kumar',
+  phone: '+91 98450 11223',
+  rating: 4.9,
+  tripsCompleted: 142,
+  licenseNumber: 'KA-01-HMV-2019-4821',
+  experienceYears: 8,
+  photoUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=200',
+  status: 'active',
+  assignedBusNumber: 'Bus 01 • KA-01-AB-4821',
+  driverId: 'DRV-001',
+  organizationId: 'sch-1',
+  organizationName: 'ABC International School',
+  accountStatus: 'active'
+};
+
+export const INITIAL_DRIVER_ACCOUNTS: DriverAccount[] = [
+  {
+    id: 'drv-1',
+    name: 'Ramesh Kumar',
+    phone: '+91 98450 11223',
+    username: 'ramesh_kumar',
+    email: 'ramesh.kumar@abcinternational.edu.in',
+    driverId: 'DRV-001',
+    licenseNumber: 'KA-01-HMV-2019-4821',
+    organizationId: 'sch-1',
+    organizationName: 'ABC International School',
+    accountStatus: 'active',
+    passwordHash: 'Driver@123',
+    photoUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=200',
+    rating: 4.9,
+    tripsCompleted: 142,
+    experienceYears: 8,
+    currentBusNumber: 'Bus 01 • KA-01-AB-4821',
+    assignedBusNumber: 'Bus 01 • KA-01-AB-4821',
+    currentTripId: 'trip-101',
+    lastLogin: 'Today, 06:55 AM',
+    conductorName: 'Manoj Singh',
+    conductorPhone: '+91 98450 44556',
+    profileCompleted: true,
+    createdAt: '2026-01-20',
+    authorizedDevices: [
+      {
+        id: 'dev-1',
+        driverId: 'drv-1',
+        organizationId: 'sch-1',
+        deviceName: 'Samsung Galaxy A54 (Cab Mount)',
+        deviceId: 'SM-A546E-BLR01',
+        status: 'authorized',
+        firstLogin: '2026-02-01',
+        lastLogin: 'Today, 06:55 AM',
+        ipAddress: '10.240.12.41',
+        browser: 'Chrome Mobile 131'
+      }
+    ]
+  },
+  {
+    id: 'drv-2',
+    name: 'Suresh Gowda',
+    phone: '+91 98450 22334',
+    username: 'suresh_gowda',
+    email: 'suresh.gowda@abcinternational.edu.in',
+    driverId: 'DRV-002',
+    licenseNumber: 'KA-01-HMV-2020-7712',
+    organizationId: 'sch-1',
+    organizationName: 'ABC International School',
+    accountStatus: 'active',
+    passwordHash: 'Driver@123',
+    photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200',
+    rating: 4.8,
+    tripsCompleted: 118,
+    experienceYears: 6,
+    currentBusNumber: 'Bus 02 • KA-01-AB-5190',
+    assignedBusNumber: 'Bus 02 • KA-01-AB-5190',
+    lastLogin: 'Today, 07:02 AM',
+    conductorName: 'Anand Kumar',
+    conductorPhone: '+91 98450 55667',
+    profileCompleted: true,
+    createdAt: '2026-01-25',
+    authorizedDevices: [
+      {
+        id: 'dev-2',
+        driverId: 'drv-2',
+        organizationId: 'sch-1',
+        deviceName: 'Redmi Note 13 Pro',
+        deviceId: 'RM-2312-BLR02',
+        status: 'authorized',
+        firstLogin: '2026-02-03',
+        lastLogin: 'Today, 07:02 AM',
+        ipAddress: '10.240.12.52',
+        browser: 'Chrome Mobile 131'
+      }
+    ]
+  },
+  {
+    id: 'drv-3',
+    name: 'Venkatesh Rao',
+    phone: '+91 98450 33445',
+    username: 'venkatesh_rao',
+    email: 'venkatesh.rao@dpssouth.edu.in',
+    driverId: 'DRV-003',
+    licenseNumber: 'KA-05-HMV-2018-3319',
+    organizationId: 'sch-2',
+    organizationName: 'Delhi Public School South',
+    accountStatus: 'active',
+    passwordHash: 'Driver@123',
+    photoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200',
+    rating: 4.7,
+    tripsCompleted: 96,
+    experienceYears: 9,
+    currentBusNumber: 'Bus 03 • KA-05-CD-8824',
+    assignedBusNumber: 'Bus 03 • KA-05-CD-8824',
+    lastLogin: 'Today, 06:50 AM',
+    conductorName: 'Prakash Shetty',
+    conductorPhone: '+91 98450 66778',
+    profileCompleted: true,
+    createdAt: '2026-02-12',
+    authorizedDevices: []
+  },
+  {
+    id: 'drv-4',
+    name: 'Murugan Selvam',
+    phone: '+91 98401 44556',
+    username: 'murugan_selvam',
+    email: 'murugan@npschennai.edu.in',
+    driverId: 'DRV-004',
+    licenseNumber: 'TN-09-HMV-2021-9043',
+    organizationId: 'sch-3',
+    organizationName: 'National Public School',
+    accountStatus: 'active',
+    passwordHash: 'Driver@123',
+    photoUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200',
+    rating: 4.9,
+    tripsCompleted: 84,
+    experienceYears: 7,
+    currentBusNumber: 'Bus 04 • TN-09-EF-3105',
+    assignedBusNumber: 'Bus 04 • TN-09-EF-3105',
+    lastLogin: 'Today, 07:05 AM',
+    conductorName: 'Senthil Nathan',
+    conductorPhone: '+91 98401 77889',
+    profileCompleted: true,
+    createdAt: '2026-03-25',
+    authorizedDevices: []
+  }
+];
+
+export const INITIAL_BUSES: Bus[] = [
+  {
+    id: 'bus-ap-05',
+    schoolId: 'sch-1',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    plateNumber: 'KA-01-AB-4821',
+    capacity: 42,
+    occupancy: 31,
+    model: 'Tata Starbus Ultra AC',
+    currentLat: 12.9179,
+    currentLng: 77.6381,
+    heading: 315,
+    speedKmH: 34,
+    fuelPercent: 78,
+    engineTempC: 84,
+    driverId: 'drv-1',
+    driverName: 'Ramesh Kumar',
+    driverPhone: '+91 98450 11223',
+    driverContact: '+91 98450 11223',
+    conductorName: 'Manoj Singh',
+    conductorPhone: '+91 98450 44556',
+    conductorContact: '+91 98450 44556',
+    accessPin: '1234',
+    accessStatus: 'active',
+    routeId: 'route-01',
+    routeName: 'HSR Layout → Koramangala Campus',
+    schoolName: 'ABC International School',
+    status: 'on_route',
+    lastUpdated: 'Just now',
+    nextStopName: 'Koramangala 4th Block Park',
+    etaMinutes: 6,
+    distanceRemainingKm: 2.1
+  },
+  {
+    id: 'bus-blr-02',
+    schoolId: 'sch-1',
+    busNumber: 'Bus 02 • KA-01-AB-5190',
+    plateNumber: 'KA-01-AB-5190',
+    capacity: 40,
+    occupancy: 28,
+    model: 'Ashok Leyland Sunshine',
+    currentLat: 12.9234,
+    currentLng: 77.6641,
+    heading: 280,
+    speedKmH: 22,
+    fuelPercent: 64,
+    engineTempC: 87,
+    driverId: 'drv-2',
+    driverName: 'Suresh Gowda',
+    driverPhone: '+91 98450 22334',
+    driverContact: '+91 98450 22334',
+    conductorName: 'Anand Kumar',
+    conductorPhone: '+91 98450 55667',
+    conductorContact: '+91 98450 55667',
+    accessPin: '1234',
+    accessStatus: 'active',
+    routeId: 'route-02',
+    routeName: 'Bellandur → Sarjapur Campus',
+    schoolName: 'ABC International School',
+    status: 'delayed',
+    lastUpdated: '12s ago',
+    nextStopName: 'Iblur Junction',
+    etaMinutes: 14,
+    distanceRemainingKm: 4.8
+  },
+  {
+    id: 'bus-blr-03',
+    schoolId: 'sch-1',
+    busNumber: 'Bus 05 • KA-01-AB-6204',
+    plateNumber: 'KA-01-AB-6204',
+    capacity: 36,
+    occupancy: 24,
+    model: 'Eicher Skyline Pro',
+    currentLat: 12.9121,
+    currentLng: 77.6445,
+    heading: 310,
+    speedKmH: 38,
+    fuelPercent: 85,
+    engineTempC: 81,
+    driverId: 'drv-1',
+    driverName: 'Ramesh Kumar',
+    driverPhone: '+91 98450 11223',
+    driverContact: '+91 98450 11223',
+    conductorName: 'Manoj Singh',
+    conductorPhone: '+91 98450 44556',
+    conductorContact: '+91 98450 44556',
+    accessPin: '1234',
+    accessStatus: 'active',
+    routeId: 'route-01',
+    routeName: 'HSR Layout → Koramangala Campus',
+    schoolName: 'ABC International School',
+    status: 'on_route',
+    lastUpdated: '8s ago',
+    nextStopName: 'Jakkasandra Cross',
+    etaMinutes: 9,
+    distanceRemainingKm: 3.0
+  },
+  {
+    id: 'bus-dps-03',
+    schoolId: 'sch-2',
+    busNumber: 'Bus 03 • KA-05-CD-8824',
+    plateNumber: 'KA-05-CD-8824',
+    capacity: 44,
+    occupancy: 35,
+    model: 'Force Traveller School',
+    currentLat: 12.8992,
+    currentLng: 77.5794,
+    heading: 215,
+    speedKmH: 31,
+    fuelPercent: 72,
+    engineTempC: 83,
+    driverId: 'drv-3',
+    driverName: 'Venkatesh Rao',
+    driverPhone: '+91 98450 33445',
+    driverContact: '+91 98450 33445',
+    conductorName: 'Prakash Shetty',
+    conductorPhone: '+91 98450 66778',
+    conductorContact: '+91 98450 66778',
+    accessPin: '5678',
+    accessStatus: 'active',
+    routeId: 'route-03',
+    routeName: 'JP Nagar → Kanakapura Campus',
+    schoolName: 'Delhi Public School South',
+    status: 'on_route',
+    lastUpdated: '5s ago',
+    nextStopName: 'Konanakunte Cross',
+    etaMinutes: 11,
+    distanceRemainingKm: 3.7
+  },
+  {
+    id: 'bus-nps-04',
+    schoolId: 'sch-3',
+    busNumber: 'Bus 04 • TN-09-EF-3105',
+    plateNumber: 'TN-09-EF-3105',
+    capacity: 40,
+    occupancy: 29,
+    model: 'BharatBenz 1014 School',
+    currentLat: 13.0604,
+    currentLng: 80.2496,
+    heading: 45,
+    speedKmH: 29,
+    fuelPercent: 81,
+    engineTempC: 82,
+    driverId: 'drv-4',
+    driverName: 'Murugan Selvam',
+    driverPhone: '+91 98401 44556',
+    driverContact: '+91 98401 44556',
+    conductorName: 'Senthil Nathan',
+    conductorPhone: '+91 98401 77889',
+    conductorContact: '+91 98401 77889',
+    accessPin: '1234',
+    accessStatus: 'active',
+    routeId: 'route-01',
+    routeName: 'Adyar → Gopalapuram Campus',
+    schoolName: 'National Public School',
+    status: 'on_route',
+    lastUpdated: '15s ago',
+    nextStopName: 'Teynampet Signal',
+    etaMinutes: 8,
+    distanceRemainingKm: 2.6
+  }
+];
+
+export const INITIAL_DAILY_ASSIGNMENTS: DailyBusAssignment[] = [
+  {
+    id: 'assign-1',
+    driverId: 'drv-1',
+    driverName: 'Ramesh Kumar',
+    organizationId: 'sch-1',
+    organizationName: 'ABC International School',
+    busId: 'bus-ap-05',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    routeId: 'route-01',
+    routeName: 'HSR Layout → Koramangala Campus',
+    date: 'Today',
+    status: 'active',
+    shift: 'Morning Pickup'
+  },
+  {
+    id: 'assign-2',
+    driverId: 'drv-2',
+    driverName: 'Suresh Gowda',
+    organizationId: 'sch-1',
+    organizationName: 'ABC International School',
+    busId: 'bus-blr-02',
+    busNumber: 'Bus 02 • KA-01-AB-5190',
+    routeId: 'route-02',
+    routeName: 'Bellandur → Sarjapur Campus',
+    date: 'Today',
+    status: 'active',
+    shift: 'Morning Pickup'
+  }
+];
+
+export const INITIAL_TRIPS: Trip[] = [
+  {
+    id: 'trip-101',
+    tripNumber: 1,
+    title: 'Morning Pickup Circuit',
+    shiftType: 'morning_pickup',
+    driverId: 'drv-1',
+    driverName: 'Ramesh Kumar',
+    driverPhone: '+91 98450 11223',
+    vehicleId: 'bus-ap-05',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    plateNumber: 'KA-01-AB-4821',
+    organizationId: 'sch-1',
+    organizationName: 'ABC International School',
+    routeId: 'route-01',
+    routeName: 'HSR Layout → Koramangala Campus',
+    origin: 'HSR Sector 1 BDA Complex',
+    destination: 'ABC International School Gate',
+    scheduledStart: '07:15 AM',
+    scheduledEnd: '07:55 AM',
+    scheduledDate: 'Today',
+    status: 'READY',
+    studentsCount: 31,
+    notes: 'Regular morning pickup with 5 intermediate stops'
+  },
+  {
+    id: 'trip-102',
+    tripNumber: 2,
+    title: 'Afternoon Drop Circuit',
+    shiftType: 'afternoon_drop',
+    driverId: 'drv-1',
+    driverName: 'Ramesh Kumar',
+    driverPhone: '+91 98450 11223',
+    vehicleId: 'bus-ap-05',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    plateNumber: 'KA-01-AB-4821',
+    organizationId: 'sch-1',
+    organizationName: 'ABC International School',
+    routeId: 'route-01',
+    routeName: 'Koramangala Campus → HSR Layout',
+    origin: 'ABC International School Gate',
+    destination: 'HSR Sector 1 BDA Complex',
+    scheduledStart: '03:30 PM',
+    scheduledEnd: '04:15 PM',
+    scheduledDate: 'Today',
+    status: 'SCHEDULED',
+    studentsCount: 31,
+    notes: 'Primary school afternoon dispersal'
+  }
+];
+
+export const INITIAL_TRIP_RECORDS: DriverTripRecord[] = [
+  {
+    id: 'rec-1',
+    driverId: 'drv-1',
+    driverName: 'Ramesh Kumar',
+    organizationId: 'sch-1',
+    busId: 'bus-ap-05',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    routeId: 'route-01',
+    routeName: 'HSR Layout → Koramangala Campus',
+    date: 'Yesterday',
+    startTime: '07:15 AM',
+    endTime: '07:52 AM',
+    status: 'completed',
+    studentsCount: 31,
+    durationMinutes: 37,
+    avgSpeedKmH: 32
+  },
+  {
+    id: 'rec-2',
+    driverId: 'drv-1',
+    driverName: 'Ramesh Kumar',
+    organizationId: 'sch-1',
+    busId: 'bus-ap-05',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    routeId: 'route-01',
+    routeName: 'Koramangala Campus → HSR Layout',
+    date: 'Yesterday',
+    startTime: '03:30 PM',
+    endTime: '04:12 PM',
+    status: 'completed',
+    studentsCount: 30,
+    durationMinutes: 42,
+    avgSpeedKmH: 27
+  }
+];
+
+export const INITIAL_STUDENTS: Student[] = [
+  {
+    id: 'stu-1',
+    name: 'Aarav Sharma',
+    grade: 'Grade 6',
+    section: 'A',
+    admissionId: 'ABC-2026-104',
+    schoolName: 'ABC International School',
+    busId: 'bus-ap-05',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    stopName: 'HSR Sector 2 Agara Circle',
+    scheduledTime: '07:22 AM',
+    actualTime: '07:23 AM',
+    pickupTime: '07:22 AM',
+    dropTime: '03:52 PM',
+    dropStopName: 'HSR Sector 2 Agara Circle',
+    status: 'on_bus',
+    seatNumber: '12A',
+    nfcTagId: 'NFC-88412',
+    photoUrl: 'https://images.unsplash.com/photo-1595454223600-91fbdeb71f38?auto=format&fit=crop&q=80&w=150',
+    parentName: 'Priya Sharma',
+    parentPhone: '+91 98860 12345',
+    parentEmail: 'priya.sharma@example.com',
+    transportStatus: 'active',
+    bloodGroup: 'O+',
+    emergencyContact: '+91 98860 54321',
+    routeId: 'route-01',
+    routeName: 'HSR Layout → Koramangala Campus'
+  },
+  {
+    id: 'stu-2',
+    name: 'Diya Nair',
+    grade: 'Grade 4',
+    section: 'B',
+    admissionId: 'ABC-2026-218',
+    schoolName: 'ABC International School',
+    busId: 'bus-ap-05',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    stopName: 'Jakkasandra Cross',
+    scheduledTime: '07:30 AM',
+    actualTime: '07:31 AM',
+    pickupTime: '07:30 AM',
+    dropTime: '03:45 PM',
+    dropStopName: 'Jakkasandra Cross',
+    status: 'on_bus',
+    seatNumber: '08B',
+    nfcTagId: 'NFC-88419',
+    photoUrl: 'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&q=80&w=150',
+    parentName: 'Vikram Nair',
+    parentPhone: '+91 98861 23456',
+    parentEmail: 'vikram.nair@example.com',
+    transportStatus: 'active',
+    bloodGroup: 'A+',
+    emergencyContact: '+91 98861 65432',
+    routeId: 'route-01',
+    routeName: 'HSR Layout → Koramangala Campus'
+  },
+  {
+    id: 'stu-3',
+    name: 'Rohan Deshmukh',
+    grade: 'Grade 8',
+    section: 'C',
+    admissionId: 'ABC-2026-309',
+    schoolName: 'ABC International School',
+    busId: 'bus-ap-05',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    stopName: 'Koramangala 4th Block Park',
+    scheduledTime: '07:38 AM',
+    pickupTime: '07:38 AM',
+    dropTime: '03:40 PM',
+    dropStopName: 'Koramangala 4th Block Park',
+    status: 'boarding',
+    seatNumber: '15A',
+    nfcTagId: 'NFC-88425',
+    photoUrl: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&q=80&w=150',
+    parentName: 'Sneha Deshmukh',
+    parentPhone: '+91 98862 34567',
+    parentEmail: 'sneha.deshmukh@example.com',
+    transportStatus: 'active',
+    bloodGroup: 'B+',
+    emergencyContact: '+91 98862 76543',
+    routeId: 'route-01',
+    routeName: 'HSR Layout → Koramangala Campus'
+  },
+  {
+    id: 'stu-4',
+    name: 'Meera Krishnan',
+    grade: 'Grade 5',
+    section: 'A',
+    admissionId: 'ABC-2026-412',
+    schoolName: 'ABC International School',
+    busId: 'bus-blr-02',
+    busNumber: 'Bus 02 • KA-01-AB-5190',
+    stopName: 'Bellandur Gate',
+    scheduledTime: '07:18 AM',
+    actualTime: '07:22 AM',
+    status: 'on_bus',
+    seatNumber: '04C',
+    nfcTagId: 'NFC-88431',
+    photoUrl: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&q=80&w=150',
+    parentName: 'Arvind Krishnan',
+    parentPhone: '+91 98863 45678',
+    transportStatus: 'active',
+    bloodGroup: 'AB+',
+    routeId: 'route-02',
+    routeName: 'Bellandur → Sarjapur Campus'
+  },
+  {
+    id: 'stu-5',
+    name: 'Kabir Verma',
+    grade: 'Grade 7',
+    section: 'B',
+    admissionId: 'DPS-2026-119',
+    schoolName: 'Delhi Public School South',
+    busId: 'bus-dps-03',
+    busNumber: 'Bus 03 • KA-05-CD-8824',
+    stopName: 'JP Nagar 6th Phase',
+    scheduledTime: '07:25 AM',
+    actualTime: '07:25 AM',
+    status: 'on_bus',
+    seatNumber: '10A',
+    nfcTagId: 'NFC-88444',
+    photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150',
+    parentName: 'Neha Verma',
+    parentPhone: '+91 98864 56789',
+    transportStatus: 'active',
+    bloodGroup: 'O-',
+    routeId: 'route-03',
+    routeName: 'JP Nagar → Kanakapura Campus'
+  }
+];
+
+export const INITIAL_NOTIFICATIONS: Notification[] = [
+  {
+    id: 'notif-1',
+    title: 'Bus 01 Approaching Jakkasandra Cross',
+    message: 'Bus 01 • KA-01-AB-4821 is 2 mins away from Jakkasandra Cross.',
+    type: 'info',
+    category: 'geofence',
+    timestamp: '2 mins ago',
+    read: false,
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    studentName: 'Aarav Sharma'
+  },
+  {
+    id: 'notif-2',
+    title: 'Morning Boarding Confirmed',
+    message: 'Aarav Sharma boarded Bus 01 at HSR Sector 2 Agara Circle (07:23 AM).',
+    type: 'success',
+    category: 'attendance',
+    timestamp: '8 mins ago',
+    read: false,
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    studentName: 'Aarav Sharma'
+  },
+  {
+    id: 'notif-3',
+    title: 'Minor Outer Ring Road Delay',
+    message: 'Bus 02 is running 5 minutes behind schedule near Bellandur due to morning traffic.',
+    type: 'warning',
+    category: 'delay',
+    timestamp: '14 mins ago',
+    read: true,
+    busNumber: 'Bus 02 • KA-01-AB-5190'
+  }
+];
+
+export const INITIAL_PICKUP_REQUESTS: PickupRequest[] = [
+  {
+    id: 'pr-1',
+    studentName: 'Aarav Sharma',
+    parentName: 'Priya Sharma',
+    parentPhone: '+91 98860 12345',
+    pickupStop: 'Koramangala 4th Block Park',
+    requestedTime: '03:45 PM',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    status: 'pending',
+    notes: 'Temporary evening drop change for today only'
+  },
+  {
+    id: 'pr-2',
+    studentName: 'Diya Nair',
+    parentName: 'Vikram Nair',
+    parentPhone: '+91 98861 23456',
+    pickupStop: 'HSR Sector 2 Agara Circle',
+    requestedTime: '07:22 AM',
+    busNumber: 'Bus 01 • KA-01-AB-4821',
+    status: 'approved',
+    notes: 'Verified by School Transport Desk'
+  }
+];
+
+export const INITIAL_AUDIT_LOGS: AuditLog[] = [
+  {
+    id: 'al-1',
+    timestamp: '06:45:12',
+    user: 'Dr. Ananya Subramanian',
+    role: 'School Admin',
+    action: 'Published Daily Universal Driver PIN (1234) for ABC International School',
+    ipAddress: '10.240.12.18',
+    details: 'Applied across 18 fleet vehicles'
+  },
+  {
+    id: 'al-2',
+    timestamp: '06:55:04',
+    user: 'Ramesh Kumar',
+    role: 'Driver',
+    action: 'Driver device authorized for Bus 01 • KA-01-AB-4821',
+    ipAddress: '10.240.12.41',
+    details: 'Morning Pickup Circuit ready'
+  },
+  {
+    id: 'al-3',
+    timestamp: '07:15:00',
+    user: 'Transport Automation',
+    role: 'System',
+    action: 'Morning route telemetry active for RT-BLR-01',
+    ipAddress: '10.240.0.10',
+    details: 'All geofence checkpoints armed'
+  }
+];
+
+export const INITIAL_ADVERTISEMENTS: Advertisement[] = [
+  {
+    id: 'ad-1',
+    title: 'Smart RFID Student ID Cards for Schools',
+    description: 'Automate instant parent boarding notifications with BusBuddy NFC/RFID smart tags.',
+    mediaType: 'image',
+    mediaUrl: 'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&q=80&w=900',
+    mediaSource: 'url',
+    buttonText: 'Learn More',
+    destinationUrl: 'https://example.com/busbuddy-rfid',
+    advertiserName: 'BusBuddy Campus Solutions',
+    campaignName: 'Back-to-School Safety 2026',
+    status: 'paused',
+    createdAt: '2026-08-10',
+    views: 1240,
+    clicks: 89,
+    priority: 1
+  },
+  {
+    id: 'ad-2',
+    title: 'Annual Fleet Safety Audit Package',
+    description: 'Schedule complimentary GPS & dashcam health diagnostics for your school buses.',
+    mediaType: 'image',
+    mediaUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=900',
+    mediaSource: 'url',
+    buttonText: 'Book Demo Audit',
+    destinationUrl: 'https://example.com/fleet-audit',
+    advertiserName: 'Dominova Fleet Care',
+    campaignName: 'Q3 Safety Drive',
+    status: 'draft',
+    createdAt: '2026-08-14',
+    views: 0,
+    clicks: 0,
+    priority: 2
+  }
+];
