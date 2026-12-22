@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BusBuddy | Map preview</title>
+<link rel="stylesheet" href="./map-preview.css">
+<style>
+body{margin:0;font:15px system-ui;color:#132345;background:#f6f9ff;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{padding:14px 4%;background:white}
+h1{font-size:19px;margin:0 auto 0 0}h1 span{color:#155dfc}
+button,a{font:600 14px system-ui;color:#234062}button{border:none;border-radius:12px;padding:11px 15px;cursor:pointer;background:#edf2f9}
+button[aria-pressed=true],#locate{background:#155dfc;color:white}
+#map{flex:1;min-height:240px;background:#e5edf7}footer a{margin-left:auto}
+#error{background:#fff4da;color:#864300;padding:10px 4%}
+</style>
+<header><h1><span>BusBuddy</span> / Map preview</h1>
+<nav><button id="street" aria-pressed="true">Street</button><button id="dark" aria-pressed="false">Dark</button>
+<button id="locate">My Location</button><button id="stop" hidden>Turn off GPS</button></nav></header>
+<div id="error" role="alert" hidden></div>
+<div id="pickup"></div>
+<main id="map" aria-label="Interactive map"></main>
+<footer><span id="status" role="status">India overview. Choose My Location to test GPS.</span><a href="./index.html">Open BusBuddy</a></footer>
+<script src="./map-preview.js"></script>
+</html>
